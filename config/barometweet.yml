@@ -1,0 +1,13 @@
+# Configuration du flux. Les variables d'environnement (fichier .env) priment.
+
+# Règles du flux filtré de l'API X : une étiquette par marque ou sujet suivi.
+# Syntaxe : https://docs.x.com/x-api/posts/filtered-stream/integrate/build-a-rule
+regles:
+  - etiquette: wave
+    requete: '("wave money" OR #wavemoney OR "wave senegal") -is:retweet'
+  - etiquette: orange_money
+    requete: '("orange money" OR #orangemoney) -is:retweet'
+
+kafka:
+  bootstrap: localhost:9092
+  sujet: tweets.bruts

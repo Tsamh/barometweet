@@ -11,3 +11,24 @@ regles:
 kafka:
   bootstrap: localhost:9092
   sujet: tweets.bruts
+  sujet_analyses: tweets.analyses
+
+traitement:
+  # Modèle Hugging Face à trois étiquettes (negative, neutral, positive), ou "lexique" pour un essai sans téléchargement
+  modele: cardiffnlp/twitter-xlm-roberta-base-sentiment
+  intervalle: 10 seconds        # un lot toutes les 10 secondes
+  retard: 2 minutes             # retard accepté : au-delà, un tweet n'est plus compté
+  tweets_par_lot: 1000
+
+stockage:
+  elasticsearch: http://localhost:9200
+  kibana: http://localhost:5601
+  retention_jours: 30           # les tweets sont ensuite supprimés ; les indicateurs par minute sont conservés
+
+alertes:
+  historique: 30                # minutes de référence
+  historique_min: 5             # pas d'alerte tant que la référence est plus courte
+  negatifs_min: 10              # tweets négatifs par minute, au minimum
+  part_negative: 0.5
+  ecarts: 4                     # écarts types au-dessus de la médiane
+  silence: 10                   # minutes avant une nouvelle notification pour la même marque

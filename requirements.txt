@@ -1,4 +1,6 @@
+# Collecte et installation
 requests>=2.31,<3
 confluent-kafka>=2.4,<3
+elasticsearch>=8.15,<9
 PyYAML>=6,<7
 python-dotenv>=1,<2

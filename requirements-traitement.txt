@@ -1,0 +1,8 @@
+# Traitement Spark et modèle de sentiment
+-r requirements.txt
+pyspark[sql]==3.5.5
+# torch 2.6 au minimum : les versions précédentes ne peuvent plus charger les poids de ce modèle
+torch>=2.6,<3
+transformers>=4.50,<5
+sentencepiece>=0.2
+protobuf>=4
